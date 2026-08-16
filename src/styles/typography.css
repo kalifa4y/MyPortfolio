@@ -1,0 +1,65 @@
+/* Strict Typography System */
+
+/* Body & UI Text default to Google Sans Flex */
+body, button, input, select, textarea {
+  font-family: var(--font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings exclusively use Darker Grotesque */
+h1, h2, h3, h4, h5, h6,
+.font-heading,
+.hero-title,
+.section-title,
+.card-title,
+.badge-display {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+h1, .text-h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+}
+
+h2, .text-h2 {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 800;
+}
+
+h3, .text-h3 {
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+}
+
+h4, .text-h4 {
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+}
+
+/* Dynamic Gradients for headings using Theme Variables */
+.gradient-text-cyan, .gradient-text-primary {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-primary) 55%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-violet, .gradient-text-secondary {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-secondary) 60%, var(--accent-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-emerald) 60%, var(--accent-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Monospace for code/tech badges */
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
