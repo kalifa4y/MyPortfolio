@@ -25,7 +25,7 @@ describe('CacheManager', () => {
   it('should invalidate cache when TTL has expired', () => {
     // Manually write an expired payload
     const expiredPayload = {
-      timestamp: Date.now() - (20 * 60 * 1000), // 20 mins ago
+      timestamp: Date.now() - 20 * 60 * 1000, // 20 mins ago
       username: 'expireduser',
       profile: FALLBACK_USER_PROFILE,
       repos: FALLBACK_REPOSITORIES
@@ -49,5 +49,12 @@ describe('CacheManager', () => {
 
     CacheManager.clear();
     expect(CacheManager.get('user2')).toBeNull();
+  });
+
+  it('should return null gracefully when localStorage contains corrupted JSON', () => {
+    localStorage.setItem('portfolio_gh_cache_corrupted', '{not-valid-json');
+
+    const cached = CacheManager.get('corrupted', 15);
+    expect(cached).toBeNull();
   });
 });

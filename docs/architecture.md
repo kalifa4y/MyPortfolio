@@ -40,11 +40,13 @@ graph TD
    * **Contact & Connect**: Direct action buttons, clipboard copy with visual feedback, social links.
    * **Ambient Background**: Lightweight interactive canvas particle backdrop.
 2. **State & Custom Hooks Layer (`src/hooks/`)**:
-   * `useGitHubRepos`: Manages asynchronous fetching, TTL cache validation, reload triggering, error state, and filtering/sorting logic.
+   * `useGitHubData`: Manages asynchronous fetching with `AbortController`, TTL cache validation, reload triggering, error state, and filtering/sorting logic.
    * `useScrollSpy`: Manages active section highlight in navigation bar.
 3. **Data Service & Cache Manager (`src/services/`)**:
-   * `githubApi.ts`: Handles requests to `api.github.com`, HTTP status handling, rate limit inspection (`x-ratelimit-remaining`), JSON schema validation, and fallback switching.
+   * `githubApi.ts`: Handles requests to `api.github.com`, HTTP status handling, rate limit detection (`403`/`429`), `AbortError` propagation, and fallback switching.
    * `cacheManager.ts`: Abstraction over `window.localStorage` with timestamps and expiration policies.
+   * `languageColors.ts`: Language-to-hex color mapping (`LANGUAGE_COLORS`) and `getLanguageColor` helper.
+   * `repoFilters.ts`: Repository statistics (`computeRepoStats`), search/language/sort pipeline (`filterAndSortRepos`), and safe URL validation (`getSafeHttpUrl`).
 4. **Configuration & Data Fallback (`src/config/`)**:
    * `portfolioConfig.ts`: Developer identity, default GitHub username, featured repo overrides, bio, social links, and theme constants.
    * `fallbackData.ts`: Offline snapshot of repositories ensuring zero-downtime display even if offline or rate-limited.
@@ -53,11 +55,11 @@ graph TD
 
 ## 4. Communication & Data Flow
 1. **Initial Load**:
-   * `useGitHubRepos` checks `localStorage` for key `gh_cache_{username}`.
+   * `useGitHubData` checks `localStorage` via `CacheManager` for key `portfolio_gh_cache_{username}`.
    * If cache is fresh (< 15 mins), cached repositories and profile are immediately dispatched to UI.
-   * If cache is stale or missing, `githubApi.fetchUserData` and `githubApi.fetchUserRepos` run concurrently via `Promise.allSettled`.
+   * If cache is stale or missing, `GitHubApi.fetchPortfolioData` fetches user profile and user repositories concurrently via `Promise.all`.
    * On success, cache is updated and UI transitions from loading skeleton to full showcase.
-   * On network error / rate limit 403, cached fallback mock is loaded seamlessly with a non-intrusive status indicator.
+   * On network error or rate limit (`403`/`429`), fallback snapshot is loaded seamlessly with a status indicator and `fallbackReason`.
 2. **User Filter / Search Interaction**:
    * Keyword input or language chip click updates state with 0ms delay.
    * Memoized filter pipeline computes visible project subset and updates repository count and language distribution in real time.

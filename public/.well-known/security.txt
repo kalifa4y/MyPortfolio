@@ -1,0 +1,4 @@
+Contact: mailto:kalifa4y@gmail.com
+Preferred-Languages: fr, en
+Canonical: https://kalifadev.netlify.app/.well-known/security.txt
+Expires: 2027-11-28T00:00:00.000Z

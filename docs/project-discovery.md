@@ -38,7 +38,7 @@ The goal of this project is to build an impressive, high-performance, and visual
 ---
 
 ## 5. Core Value Proposition
-- **Developer**: Kalifa Kansaye (`@kalifa4y`)
+- **Developer**: Kalifa LeChemin (`@kalifa4y`)
 - **Profession**: Développeur Web et Mobile
 - **Location**: Bamako, Mali
 - **Contact**: `kalifa4y@gmail.com`
@@ -136,4 +136,4 @@ Deliver a production-ready, auto-updating developer portfolio web application th
 
 ## 15. Discovery Completeness
 * **Status**: **READY**
-* **Next Lifecycle Phase**: `02 — requirements-engineering`
+* **Next Lifecycle Phase**: `02 - requirements-engineering`

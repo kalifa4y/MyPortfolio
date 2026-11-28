@@ -2,17 +2,76 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m18 16 4-4-4-4'/><path d='m6 8-4 4 4 4'/><path d='m14.5 4-5 16'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect width='32' height='32' rx='7' fill='%23050507'/><path d='M7 22L16 7l9 15' stroke='%23DC2626' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/><path d='M12 24l4-7 4 7' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio de Kalifa Kansaye - Développeur Web et Mobile à Bamako (Mali). Synchronisation dynamique des projets GitHub en temps réel." />
-    <meta name="theme-color" content="#090c10" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://avatars.githubusercontent.com https://opengraph.githubassets.com data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none';" />
+    <meta
+      name="description"
+      content="Portfolio de kalifa_dev, fondateur d'Oshun Web Studio à Bamako (Mali). Développeur web et mobile (React, Next.js, Django, Python)."
+    />
+    <meta name="theme-color" content="#050507" />
+    <link rel="canonical" href="https://kalifadev.netlify.app/" />
 
-    <!-- Google Fonts: Darker Grotesque (Headings) & Google Sans / Google Sans Flex (Body) -->
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="kalifa_dev | Développeur Web &amp; Mobile" />
+    <meta
+      property="og:description"
+      content="Portfolio de kalifa_dev, fondateur d'Oshun Web Studio à Bamako (Mali). Développeur web et mobile (React, Next.js, Django, Python)."
+    />
+    <meta property="og:url" content="https://kalifadev.netlify.app/" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="kalifa_dev | Développeur Web &amp; Mobile" />
+    <meta
+      name="twitter:description"
+      content="Portfolio de kalifa_dev, fondateur d'Oshun Web Studio à Bamako (Mali). Développeur web et mobile (React, Next.js, Django, Python)."
+    />
+
+    <!-- Google Fonts: Cal Sans, Cascadia Code & Google Sans Flex -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@400;500;600;700;800;900&family=Google+Sans+Flex:wght@300;400;500;600;700&family=Google+Sans:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Cascadia+Code:wght@500;600;700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <title>Kalifa Kansaye | Développeur Web & Mobile</title>
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Kalifa LeChemin",
+            "alternateName": "kalifa_dev",
+            "jobTitle": "Développeur Web & Mobile, fondateur d'Oshun Web Studio",
+            "description": "Fondateur d'Oshun Web Studio à Bamako (Mali). Développeur web et mobile (React, Next.js, Django, Python).",
+            "url": "https://kalifadev.netlify.app/",
+            "sameAs": [
+              "https://github.com/kalifa4y",
+              "https://www.tiktok.com/@kalifa4y"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bamako",
+              "addressCountry": "ML"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "kalifa_dev | Développeur Web & Mobile",
+            "url": "https://kalifadev.netlify.app/",
+            "inLanguage": "fr"
+          }
+        ]
+      }
+    </script>
+
+    <title>kalifa_dev | Développeur Web &amp; Mobile</title>
   </head>
   <body>
     <div id="root"></div>

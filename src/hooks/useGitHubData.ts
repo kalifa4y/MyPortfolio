@@ -1,15 +1,20 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { PortfolioDataState, GitHubRepo } from '../types/github';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { PortfolioDataState } from '../types/github';
 import { GitHubApi } from '../services/githubApi';
+import { filterAndSortRepos, RepoSortBy } from '../services/repoFilters';
 import { PORTFOLIO_CONFIG } from '../config/portfolioConfig';
 
-export function useGitHubData(initialUsername: string = PORTFOLIO_CONFIG.defaultUsername) {
-  const [username, setUsername] = useState<string>(initialUsername);
+interface UseGitHubDataState extends PortfolioDataState {
+  fallbackReason: string | null;
+}
+
+export function useGitHubData() {
+  const username = PORTFOLIO_CONFIG.defaultUsername;
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<'updated' | 'stars' | 'forks' | 'name'>('updated');
+  const [sortBy, setSortBy] = useState<RepoSortBy>('updated');
 
-  const [state, setState] = useState<PortfolioDataState>({
+  const [state, setState] = useState<UseGitHubDataState>({
     profile: null,
     repos: [],
     languages: [],
@@ -19,72 +24,95 @@ export function useGitHubData(initialUsername: string = PORTFOLIO_CONFIG.default
     isError: false,
     errorMessage: null,
     isFallback: false,
+    fallbackReason: null,
     lastSynced: null
   });
 
-  const loadData = useCallback(async (forceRefresh: boolean = false) => {
-    setState((prev) => ({ ...prev, isLoading: true, isError: false }));
-    try {
-      const data = await GitHubApi.fetchPortfolioData(username, forceRefresh);
-      setState({
-        profile: data.profile,
-        repos: data.repos,
-        languages: data.languages,
-        totalStars: data.totalStars,
-        totalForks: data.totalForks,
-        isLoading: false,
-        isError: false,
-        errorMessage: null,
-        isFallback: data.isFallback,
-        lastSynced: data.lastSynced
-      });
-    } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : 'Impossible de récupérer les dépôts GitHub';
-      setState((prev) => ({
-        ...prev,
-        isLoading: false,
-        isError: true,
-        errorMessage: errorMsg
-      }));
-    }
-  }, [username]);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef(0);
+
+  const loadData = useCallback(
+    async (forceRefresh: boolean = false, externalSignal?: AbortSignal) => {
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
+      const onExternalAbort = () => controller.abort();
+      if (externalSignal) {
+        if (externalSignal.aborted) {
+          controller.abort();
+        } else {
+          externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+        }
+      }
+
+      const requestId = ++requestIdRef.current;
+      setState((prev) => ({ ...prev, isLoading: true, isError: false, errorMessage: null }));
+
+      try {
+        const data = await GitHubApi.fetchPortfolioData(username, forceRefresh, controller.signal);
+        if (controller.signal.aborted || requestId !== requestIdRef.current) {
+          return;
+        }
+        setState({
+          profile: data.profile,
+          repos: data.repos,
+          languages: data.languages,
+          totalStars: data.totalStars,
+          totalForks: data.totalForks,
+          isLoading: false,
+          isError: false,
+          errorMessage: null,
+          isFallback: data.isFallback,
+          fallbackReason: data.fallbackReason ?? null,
+          lastSynced: data.lastSynced
+        });
+      } catch (err: unknown) {
+        const isAbort =
+          (err instanceof DOMException || err instanceof Error) && err.name === 'AbortError';
+        if (isAbort || controller.signal.aborted || requestId !== requestIdRef.current) {
+          return;
+        }
+        const errorMsg =
+          err instanceof Error ? err.message : 'Impossible de récupérer les dépôts GitHub';
+        setState((prev) => ({
+          ...prev,
+          isLoading: false,
+          isError: true,
+          errorMessage: errorMsg
+        }));
+      } finally {
+        externalSignal?.removeEventListener('abort', onExternalAbort);
+      }
+    },
+    [username]
+  );
 
   useEffect(() => {
-    loadData(false);
+    const controller = new AbortController();
+    loadData(false, controller.signal);
+    return () => {
+      controller.abort();
+      abortControllerRef.current?.abort();
+    };
   }, [loadData]);
 
   // Filtered and Sorted Repositories
-  const filteredRepos = useMemo(() => {
-    return state.repos
-      .filter((repo: GitHubRepo) => {
-        // Search Filter (Name, Description, Topics)
-        const query = searchQuery.toLowerCase().trim();
-        const matchesQuery =
-          !query ||
-          repo.name.toLowerCase().includes(query) ||
-          (repo.description && repo.description.toLowerCase().includes(query)) ||
-          (repo.topics && repo.topics.some((t) => t.toLowerCase().includes(query)));
+  const filteredRepos = useMemo(
+    () =>
+      filterAndSortRepos(state.repos, {
+        searchQuery,
+        selectedLanguage,
+        sortBy
+      }),
+    [state.repos, searchQuery, selectedLanguage, sortBy]
+  );
 
-        // Language Filter
-        const matchesLanguage =
-          selectedLanguage === 'all' ||
-          (repo.language && repo.language.toLowerCase() === selectedLanguage.toLowerCase());
-
-        return matchesQuery && matchesLanguage;
-      })
-      .sort((a, b) => {
-        if (sortBy === 'stars') return (b.stargazers_count || 0) - (a.stargazers_count || 0);
-        if (sortBy === 'forks') return (b.forks_count || 0) - (a.forks_count || 0);
-        if (sortBy === 'name') return a.name.localeCompare(b.name);
-        // Default: pushed_at (recently updated)
-        return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime();
-      });
-  }, [state.repos, searchQuery, selectedLanguage, sortBy]);
+  const refetch = useCallback(() => loadData(true), [loadData]);
 
   return {
     ...state,
     username,
-    setUsername,
     searchQuery,
     setSearchQuery,
     selectedLanguage,
@@ -92,6 +120,6 @@ export function useGitHubData(initialUsername: string = PORTFOLIO_CONFIG.default
     sortBy,
     setSortBy,
     filteredRepos,
-    refetch: () => loadData(true)
+    refetch
   };
 }

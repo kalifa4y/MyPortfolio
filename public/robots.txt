@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kalifadev.netlify.app/sitemap.xml

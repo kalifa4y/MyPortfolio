@@ -1,151 +1,185 @@
-<div align="center">
+# kalifa_dev
 
-# Portfolio Développeur — Kalifa Kansaye
+Portfolio développeur web et mobile - Oshun Web Studio, Bamako (Mali).
 
-[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vitest](https://img.shields.io/badge/Tests-Vitest%20Passed-10b981?logo=vitest&logoColor=white)](https://vitest.dev/)
-[![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Pages-2088FF?logo=githubactions&logoColor=white)](https://github.com/kalifa4y/MyPortfolio)
-[![Design](https://img.shields.io/badge/Theme-Cyber%20Emerald-10b981)]()
+Site en ligne : [kalifadev.netlify.app](https://kalifadev.netlify.app/)
 
-**Application web moderne, réactive et haut de gamme avec synchronisation GitHub en temps réel.**
-
-[Explorer le Portfolio](#-fonctionnalités-clés) • [Installation & Lancement](#-installation--démarrage-rapide) • [Architecture](#-architecture--structure-du-projet) • [Déploiement](#-déploiement-continu-cicd)
-
-</div>
+[![React](https://img.shields.io/badge/React-18.3.1-070C18?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-070C18?style=flat-square&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.4-070C18?style=flat-square&logo=vite&logoColor=646CFF)](https://vite.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-4.1-DC2626?style=flat-square&logo=vitest&logoColor=FFFFFF)](https://vitest.dev/)
+[![Netlify](https://img.shields.io/badge/Deploy-Netlify-050507?style=flat-square&logo=netlify&logoColor=00C7B7)](https://kalifadev.netlify.app/)
 
 ---
 
-## 🌟 Présentation
+## Aperçu
 
-Ce portfolio est conçu pour mettre en valeur les compétences et réalisations de **Kalifa Kansaye**, Développeur Web & Mobile basé à Bamako (Mali). Il intègre une synchronisation dynamique avec l'API publique de GitHub afin d'indexer et d'afficher instantanément tous les nouveaux dépôts sans nécessiter de recompilation manuelle.
-
----
-
-## 🚀 Fonctionnalités Clés
-
-- **Synchronisation GitHub en Direct** :
-  - Connexion dynamique à l'API GitHub REST v3 (`/users/kalifa4y` et `/users/kalifa4y/repos`).
-  - Détection automatique des dépôts, étoiles, forks, langages et dates de mise à jour.
-  - Système de cache `LocalStorage` avec TTL (15 minutes) pour optimiser les performances et prévenir les limites de taux.
-
-- **Recherche & Filtrage Instantanés** :
-  - Barre de recherche instantanée par nom, mot-clé ou description.
-  - Filtres par langage de programmation (TypeScript, Python, HTML, CSS...).
-  - Tri par date de mise à jour, popularité (étoiles, forks) ou ordre alphabétique.
-
-- **Design System & Moteur Multi-Thèmes** :
-  - Palette par défaut : **Cyber Emerald** *(Vert Émeraude, Jade & Obsidienne)*.
-  - Sélecteur de palettes interactif en direct (*Sunset Gold, Electric Violet, Azure Space*).
-  - Typographie soignée : **Darker Grotesque** (Titres) et **Google Sans Flex** (Corps).
-  - Iconographie **100% Lucide Icons** (`lucide-react`) — Aucun emoji générique.
-  - Effets visuels fluides : Arrière-plan de particules canvas interactif, glassmorphism et confettis lors de la copie d'e-mail.
-
-- **Qualité & Fiabilité Industrielle** :
-  - 100% typé avec **TypeScript**.
-  - Suite de tests unitaires automatisés avec **Vitest** (9/9 tests validés).
-  - Pipeline CI/CD GitHub Actions pour un déploiement automatique sur **GitHub Pages**.
+Application web statique React et TypeScript synchronisée avec l'API REST v3 de GitHub (`@kalifa4y`). Elle met en avant 8 réalisations déployées en production avec aperçus locaux au format WebP, une section Parcours issue du CV, une matrice de compétences techniques, un repli hors-ligne fiable et un durcissement sécurité côté client.
 
 ---
 
-## 📁 Architecture & Structure du Projet
+## Projets en ligne
+
+| Projet | Langage principal | Description | Démo en ligne |
+| :--- | :--- | :--- | :--- |
+| `OshunWebStudio` | HTML | Site vitrine de l'agence Oshun Web Studio | [oshunwebstudio.netlify.app](https://oshunwebstudio.netlify.app/) |
+| `Malice` | TypeScript | Boutique e-commerce Maison Alice | [maisonalice.netlify.app](https://maisonalice.netlify.app/) |
+| `FereWari` | TypeScript | Suivi de ventes et flux commerciaux | [ferewari.netlify.app](https://ferewari.netlify.app) |
+| `PostBoy` | TypeScript | Planification et suivi de campagnes | [pbplan.vercel.app](https://pbplan.vercel.app) |
+| `Donkai` | TypeScript | Application web interactive | [donkai.vercel.app](https://donkai.vercel.app/) |
+| `NekaWari` | TypeScript | Gestion de budget personnel et familial | [nekawari.netlify.app](https://nekawari.netlify.app) |
+| `Kansaye Froid Services` (`projet-zou`) | CSS | Vitrine climatisation et froid industriel | [kansayefroids.netlify.app](https://kansayefroids.netlify.app) |
+| `Learn Symfony` | PHP | Plateforme pédagogique Symfony 7 | [learnsymfony.netlify.app](https://learnsymfony.netlify.app/) |
+
+---
+
+## Architecture
+
+### Flux de données
+
+```mermaid
+flowchart LR
+    UI["React UI"] --> Hook["useGitHubData"]
+    Hook --> Cache["CacheManager (LocalStorage 15 min)"]
+    Cache -->|Expiré ou absent| Api["GitHubApi (REST v3 + curateLiveRepos)"]
+    Cache -->|Frais| UI
+    Api -->|Succès| Cache
+    Api -->|Erreur réseau / Rate limit| Fallback["Snapshot local (8 projets live)"]
+    Fallback --> UI
+```
+
+### Structure du dépôt
 
 ```text
-Portfolio/
+MyPortfolio/
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml            # Pipeline CI/CD GitHub Pages
-├── docs/                         # Cycle de vie complet du projet (16 phases)
+│       └── deploy.yml            # CI GitHub Actions (audit, tests, build)
+├── public/
+│   ├── .well-known/
+│   │   └── security.txt          # Contact sécurité conforme RFC 9116
+│   ├── screenshots/              # 24 captures WebP locales (3 vues par projet)
+│   ├── robots.txt                # Directives d'indexation
+│   └── sitemap.xml               # Plan de site XML
 ├── src/
 │   ├── components/
-│   │   ├── common/               # Composants partagés & icônes SVG
-│   │   ├── contact/              # Section Contact avec copie e-mail & confettis
-│   │   ├── hero/                 # Section d'en-tête, bio et statistiques live
-│   │   ├── layout/               # Navbar, Footer et Canvas de particules
-│   │   ├── projects/             # Grille de projets, filtres et cartes
-│   │   └── skills/               # Matrice des compétences et répartition langages
+│   │   ├── common/               # BrandLogo, Icons (GithubIcon, TikTokIcon)
+│   │   ├── contact/              # ContactSection (copie e-mail, mailto, GitHub, TikTok)
+│   │   ├── experience/           # ExperienceSection (Parcours professionnel, formation, distinctions)
+│   │   ├── hero/                 # HeroSection (présentation, stats GitHub)
+│   │   ├── layout/               # Navbar, Footer géant centré, AmbientBackground
+│   │   ├── projects/             # ProjectsSection, filtres et ProjectCard avec carrousel
+│   │   └── skills/               # SkillsSection (catégories CV et répartition des langages)
 │   ├── config/
-│   │   ├── portfolioConfig.ts    # Métadonnées et identité du développeur
-│   │   └── fallbackData.ts       # Données de secours résilientes
+│   │   ├── fallbackData.ts       # Jeu de données hors-ligne des 8 projets live
+│   │   ├── portfolioConfig.ts    # Paramètres, curation, compétences et parcours
+│   │   └── projectPreviews.ts    # Correspondance des captures WebP locales
 │   ├── hooks/
-│   │   ├── useGitHubData.ts      # Hook React de synchronisation GitHub
-│   │   └── useScrollSpy.ts       # Observer de défilement pour la Navbar
+│   │   ├── useGitHubData.ts      # Synchronisation GitHub avec AbortController et TTL
+│   │   └── useScrollSpy.ts       # Suivi de section active pour la barre de navigation
 │   ├── services/
-│   │   ├── cacheManager.ts       # Gestionnaire de cache LocalStorage avec TTL
-│   │   └── githubApi.ts          # Client API GitHub REST v3
+│   │   ├── cacheManager.ts       # Cache LocalStorage validé par schéma
+│   │   ├── githubApi.ts          # Client REST v3 sécurisé et filtré
+│   │   ├── languageColors.ts     # Couleurs associées aux langages GitHub
+│   │   └── repoFilters.ts        # Filtrage, tri, statistiques et validation d'URL
 │   ├── styles/
-│   │   ├── animations.css        # Keyframes et animations d'interface
-│   │   ├── main.css              # Styles globaux, boutons et cartes
-│   │   ├── typography.css        # Règles typographiques
-│   │   └── variables.css         # Tokens de design et palettes de couleurs
-│   ├── test/                     # Suites de tests automatisés (Vitest)
-│   ├── App.tsx                   # Composant racine
-│   └── main.tsx                  # Point d'entrée de l'application
-├── index.html                    # Document HTML principal & métadonnées SEO
+│   │   ├── animations.css        # Transitions et animations CSS
+│   │   ├── main.css              # Feuille principale, grille projets, carrousel et footer
+│   │   ├── typography.css        # Hiérarchie typographique
+│   │   └── variables.css         # Tokens de couleur et polices
+│   ├── test/
+│   │   ├── cacheManager.test.ts  # Tests unitaires du cache LocalStorage
+│   │   ├── components.test.tsx   # Tests d'intégration UI et carrousel
+│   │   ├── githubApi.test.ts     # Tests de résilience et curation API GitHub
+│   │   ├── portfolioLogic.test.ts# Tests de filtrage, tri et statistiques
+│   │   └── security.test.tsx     # Suite de tests sécurité (XSS, CSP, JSON, liens)
+│   ├── types/
+│   │   └── github.ts             # Types TypeScript GitHub et état applicatif
+│   ├── App.tsx                   # Point d'assemblage des sections
+│   └── main.tsx                  # Montage React DOM
+├── index.html                    # Document HTML, CSP, OpenGraph et JSON-LD
+├── netlify.toml                  # Configuration de build et en-têtes HTTP Netlify
 ├── package.json                  # Dépendances et scripts npm
-├── tsconfig.json                 # Configuration TypeScript
-└── vite.config.ts                # Configuration Vite
+├── tsconfig.json                 # Configuration TypeScript stricte
+└── vite.config.ts                # Configuration Vite et en-têtes preview
 ```
 
 ---
 
-## 💻 Installation & Démarrage Rapide
+## Design system
+
+### Palette 60 / 30 / 10
+
+| Rôle | Proportion | Token / Valeur | Usage |
+| :--- | :--- | :--- | :--- |
+| Fond principal | 60 % | `#050507` (`--bg-primary`) | Arrière-plan global et base de contraste |
+| Surfaces secondaires | 30 % | `#070C18` (`--bg-secondary`) | Cartes verre, barres d'outils, pied de page |
+| Accent | 10 % | `#DC2626` / `#EF4444` (`--accent-primary`, `--accent-primary-soft`) | Actions principales, états actifs et repères visuels |
+| Texte principal | - | `#FFFFFF` (`--text-primary`) | Titres, contenu et libellés haute lisibilité |
+
+### Typographie
+
+| Rôle | Police | Usage |
+| :--- | :--- | :--- |
+| Logo | `Cascadia Code` | Mot-symbole `kalifa_dev` dans la navigation et le footer géant centré |
+| Titres | `Cal Sans` | Titres de sections et en-têtes |
+| Interface & texte | `Google Sans Flex` | Corps de texte, filtres, cartes et navigation |
+
+---
+
+## Sécurité et qualité
+
+- **Content Security Policy (CSP) & Referrer** : balises `<meta http-equiv="Content-Security-Policy">` et `<meta name="referrer" content="strict-origin-when-cross-origin">` dans [index.html](index.html), sans `unsafe-eval` ni scripts exécutables en ligne.
+- **En-têtes HTTP Netlify & preview** : `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` et `X-Frame-Options: DENY` configurés dans [netlify.toml](netlify.toml) pour la production et dans [vite.config.ts](vite.config.ts) pour la prévisualisation locale.
+- **Protection du cache `LocalStorage`** : validation stricte du schéma et rejet de `__proto__` dans [src/services/cacheManager.ts](src/services/cacheManager.ts), avec suppression automatique des entrées invalides.
+- **Assainissement des URL et hôtes autorisés** : blocage des schémas dangereux (`javascript:`, `vbscript:`, `data:`), caractères de contrôle et URL protocol-relative via `getSafeHttpUrl` et `getSafeUrlForHosts` dans [src/services/repoFilters.ts](src/services/repoFilters.ts).
+- **Divulgation responsable** : politique et contact publiés dans [public/.well-known/security.txt](public/.well-known/security.txt) selon RFC 9116.
+- **Couverture de tests automatisés** : 5 suites Vitest totalisant 38 tests unitaires, sécurité et composants UI, dont [src/test/security.test.tsx](src/test/security.test.tsx).
+
+---
+
+## Démarrage local
 
 ### Prérequis
-- [Node.js](https://nodejs.org/) (version 18 ou supérieure)
+
+- [Node.js](https://nodejs.org/) version 20 ou supérieure
 - [Git](https://git-scm.com/)
 
-### 1. Cloner le Dépôt
+### Installation
+
 ```bash
 git clone https://github.com/kalifa4y/MyPortfolio.git
 cd MyPortfolio
+npm ci
 ```
 
-### 2. Installer les Dépendances
-```bash
-npm install
-```
+### Commandes disponibles
 
-### 3. Lancer en Mode Développement
-```bash
-npm run dev
-```
-L'application sera accessible sur `http://localhost:3000`.
-
-### 4. Lancer les Tests Automatisés
-```bash
-npx vitest run
-```
-
-### 5. Compiler pour la Production
-```bash
-npm run build
-```
+| Commande | Action |
+| :--- | :--- |
+| `npm run dev` | Démarre le serveur de développement Vite sur `http://localhost:3000` |
+| `npm test` | Exécute les 5 suites de tests Vitest (`vitest run`) |
+| `npm run build` | Vérifie les types TypeScript (`tsc`) et génère le bundle dans `dist/` |
+| `npm run preview` | Sert le build de production localement avec en-têtes de sécurité |
 
 ---
 
-## 🚀 Déploiement Continu (CI/CD)
+## Déploiement continu (CI/CD)
 
-Le projet inclut un workflow GitHub Actions (`.github/workflows/deploy.yml`) configuré pour déployer automatiquement le site sur **GitHub Pages** à chaque `git push` sur la branche `main`.
+Le site est déployé en continu sur Netlify à l'adresse [kalifadev.netlify.app](https://kalifadev.netlify.app/) à partir de la branche `main`, selon la configuration de [netlify.toml](netlify.toml) (`npm run build` vers `dist/`).
 
-Pour activer le déploiement sur votre dépôt :
-1. Allez dans les **Settings** de votre dépôt GitHub `kalifa4y/MyPortfolio`.
-2. Rendez-vous dans la section **Pages** (dans le menu de gauche).
-3. Sous **Build and deployment > Source**, sélectionnez **GitHub Actions**.
-4. Poussez vos modifications sur la branche `main` : le workflow s'exécute et déploie le portfolio en ligne !
+En parallèle, le workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) s'exécute sur chaque `push` vers `main`, chaque `pull_request` vers `main` et via `workflow_dispatch` pour valider la qualité avant mise en ligne :
+
+1. Installation reproductible des dépendances (`npm ci`).
+2. Audit de sécurité des dépendances de production (`npm audit --omit=dev`).
+3. Exécution complète des tests (`npm test`).
+4. Vérification TypeScript et compilation du bundle (`npm run build`).
 
 ---
 
-## 📬 Contact & Liens
+## Contact
 
-- **Auteur** : Kalifa Kansaye
-- **GitHub** : [@kalifa4y](https://github.com/kalifa4y)
+- **Identifiant** : `kalifa_dev` ([@kalifa4y](https://github.com/kalifa4y))
+- **TikTok** : [@kalifa4y](https://www.tiktok.com/@kalifa4y)
 - **E-mail** : [kalifa4y@gmail.com](mailto:kalifa4y@gmail.com)
 - **Localisation** : Bamako, Mali
-
----
-
-<div align="center">
-  <sub>Conçu et développé avec passion par Kalifa Kansaye.</sub>
-</div>

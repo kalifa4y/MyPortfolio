@@ -1,30 +1,31 @@
 import { useState, useEffect } from 'react';
 
 export function useScrollSpy(sectionIds: string[], offset: number = 100): string {
+  const sectionKey = sectionIds.join(',');
   const [activeSection, setActiveSection] = useState<string>(sectionIds[0] || '');
 
   useEffect(() => {
+    const ids = sectionKey ? sectionKey.split(',') : [];
+    if (ids.length === 0) return;
+
     const handleScroll = () => {
       const scrollPosition = window.scrollY + offset;
 
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sectionIds[i]);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sectionIds[i]);
-            return;
-          }
+      for (let i = ids.length - 1; i >= 0; i--) {
+        const section = document.getElementById(ids[i]);
+        if (section && scrollPosition >= section.offsetTop) {
+          setActiveSection(ids[i]);
+          return;
         }
       }
-      setActiveSection(sectionIds[0] || '');
+      setActiveSection(ids[0] || '');
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [sectionIds, offset]);
+  }, [sectionKey, offset]);
 
   return activeSection;
 }
